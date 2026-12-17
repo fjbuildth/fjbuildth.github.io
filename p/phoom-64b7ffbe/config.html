@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ลองเลือกแบบ วัสดุ และสี · บ้านคุณภูมิ</title>
+<meta name="claude:search" content="หน้าเลือกแบบรั้วและประตูเลื่อนรีโมทบนภาพถ่ายจริงของบ้าน กดเลือกแบบรั้ว 8 แบบ แบบประตู 9 แบบ เปลี่ยนสีผนัง สีเหล็ก ลายไม้ และสีสแตนเลส กดเปิดปิดประตูดูการเลื่อน พร้อมราคาเสนอไม่รวม VAT ที่เปลี่ยนตามตัวเลือก คล้ายเครื่องมือจัดสเปกสินค้า (configurator)">
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-sans-thai-thai-500-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/ibm-plex-sans-thai-thai-700-normal.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Plex;font-weight:500;src:url(fonts/ibm-plex-sans-thai-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/ibm-plex-sans-thai-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141414,#efefec);--mute:light-dark(#5c5c58,#a9a9a3);--plane:light-dark(#d8d8d4,#2b2b29);--line:light-dark(#c4c4bf,#3c3c39);--acc:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Plex,"Leelawadee UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{max-width:1400px;margin:0 auto;padding:20px 20px 12px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(26px,3.4vw,40px)}
+header p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.draft{background:var(--acc);color:#141414;padding:6px 12px;font-size:14px;font-weight:500}
+main{max-width:1400px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:981px){main>section{position:sticky;top:12px;align-self:start}}
+.stagewrap{position:relative;width:100%;aspect-ratio:4/3;background:var(--plane);overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1600px;height:1200px;transform-origin:0 0}
+.stage canvas{position:absolute;left:0;top:0}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.go{border:0;background:var(--acc);color:#141414;padding:10px 20px;min-height:44px;font-weight:700;cursor:pointer}
+input[type=range]{flex:1 1 160px;accent-color:#141414;min-height:44px}
+.note{color:var(--mute);font-size:13px;margin:8px 0 0}
+</style>
+<header><div><h1>ลองเลือกแบบ วัสดุ และสี</h1><p>แตะเลือกแบบรั้ว แบบประตู และสีได้เอง · กดเปิด–ปิดประตูดูการเลื่อน · ราคาเปลี่ยนตามที่เลือก</p></div><a class="draft" href="index.html" style="text-decoration:none">← กลับหน้ารายงาน</a></header>
+<main>
+<section>
+<div class="stagewrap" id="wrap"><div class="stage" id="stage"><canvas id="cBase" width="1600" height="1200"></canvas><canvas id="cShadow"></canvas><canvas id="cLeaf"></canvas><canvas id="cOcc"></canvas></div><div id="load">กำลังโหลดภาพ…</div></div>
+<div class="bar">
+<div class="seg" id="views"><button data-v="V1" aria-pressed="true">มุมหน้าบ้าน</button><button data-v="V2" aria-pressed="false">มุมเฉียง</button></div>
+<button class="go" id="toggle">เปิดประตู</button>
+<input type="range" id="t" min="0" max="100" value="0" aria-label="ระยะเปิดประตู">
+</div>
+<p class="note">ภาพประกอบแนวคิด (ผนังล่างในภาพสูงเกินแบบ งานจริงคงผนังเดิม) · สีบนจอเป็นค่าประมาณ ให้เทียบพัดสีจริงก่อนตัดสินใจ · ประตูเลื่อนไปทางตะวันออกและเก็บหลังปีกรั้ว</p>
+</section>
+<style>
+aside{display:grid;gap:18px;align-content:start}
+.price{background:#141414;color:#fff;padding:18px}
+.price .big{font-size:40px;font-weight:700;line-height:1.05}
+.price small{display:block;color:#bdbdb7;font-size:13px}
+.price dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:12px 0 0;font-size:14px}
+.price dd{margin:0;text-align:right}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0}
+legend{font-weight:700;padding:0 0 8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.opts button{text-align:left;border:1px solid var(--line);background:none;padding:8px 10px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.25}
+.opts button span{display:block;color:var(--mute);font-size:13px}
+.opts button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;border:1px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.swname{font-size:13px;color:var(--mute);margin-top:6px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<aside>
+<div class="price"><small>ราคาเสนอ ไม่รวม VAT</small><div class="big" id="total">–</div><dl><dt>ประตูเลื่อนรีโมท + ช่องทางเข้า + ไฟฟ้า</dt><dd id="pGate">–</dd><dt>รีโนเวทรั้ว + รั้วดีไซน์ใหม่</dt><dd id="pFence">–</dd><dt>VAT 7%</dt><dd id="pVat">–</dd><dt><b>รวมทั้งสิ้น</b></dt><dd id="pTot">–</dd></dl><small style="margin-top:10px">รวมประตู ช่องทางเข้า ไฟฟ้า และรีโนเวทรั้วทั้งแนว · ราคาก่อนวัดยืนยันหน้างาน</small></div>
+<fieldset><legend>แบบรั้ว</legend><div class="opts" id="fOpts"></div></fieldset>
+<fieldset><legend>แบบประตูเลื่อน</legend><div class="opts" id="gOpts"></div></fieldset>
+<fieldset><legend>สีผนังและเสา (Jotun)</legend><div class="sw" id="swWall"></div><div class="swname" id="nWall"></div></fieldset>
+<fieldset id="fsMetal"><legend>สีรั้วเหล็ก/อลูมิเนียม (RAL)</legend><div class="sw" id="swMetal"></div><div class="swname" id="nMetal"></div></fieldset>
+<fieldset id="fsWood"><legend>ลายไม้</legend><div class="sw" id="swWood"></div><div class="swname" id="nWood"></div></fieldset>
+<fieldset id="fsSS"><legend>ผิวสแตนเลส</legend><div class="sw" id="swSS"></div><div class="swname" id="nSS"></div></fieldset>
+</aside>
+</main>
+<script>
+{
+const META={"views": {"V1": {"opts": {"1": {"refs": {"wall": [205.2, 211.1, 209.0], "metal": [56.2, 62.0, 65.4]}, "occ": [1046.0, 686.0, 554, 221]}, "2": {"refs": {"wall": [205.2, 211.1, 209.1], "metal": [58.6, 64.3, 67.0]}, "occ": [1046.0, 686.0, 554, 221]}, "3": {"refs": {"wall": [205.2, 211.1, 209.1], "metal": [55.8, 61.8, 65.5]}, "occ": [1046.0, 686.0, 554, 221]}, "4": {"refs": {"wall": [205.2, 211.1, 209.1], "metal": [54.5, 60.3, 63.8]}, "occ": [1046.0, 686.0, 554, 221]}, "5": {"refs": {"wall": [205.2, 211.1, 209.1], "metal": [56.3, 62.0, 65.3], "wood": [107.7, 71.8, 47.7]}, "occ": [1046.0, 686.0, 554, 221]}, "6": {"refs": {"wall": [205.2, 211.1, 209.1], "metal": [62.6, 68.4, 70.2]}, "occ": [1046.0, 686.0, 554, 221]}, "7": {"refs": {"wall": [199.3, 205.2, 203.2], "metal": [57.1, 63.1, 66.3]}, "occ": [1046.0, 686.0, 554, 221]}, "8": {"refs": {"wall": [205.2, 211.1, 209.1], "metal": [56.8, 62.3, 64.6], "wood": [108.3, 72.0, 47.7]}, "occ": [1046.0, 686.0, 554, 221]}}, "gates": {"1": {"leaf": [666.0, 702.8, 386, 152], "shadow": [664.0, 851.2, 390, 10], "refs": {"metal": [55.6, 61.5, 65.4]}}, "2": {"leaf": [666.0, 702.8, 386, 152], "shadow": [664.0, 851.2, 390, 10], "refs": {"metal": [55.1, 61.0, 64.9]}}, "3": {"leaf": [666.0, 702.8, 386, 152], "shadow": [664.0, 851.2, 390, 10], "refs": {"metal": [53.5, 59.1, 62.8], "wood": [107.8, 71.1, 46.7]}}, "4": {"leaf": [666.0, 702.8, 386, 152], "shadow": [664.0, 851.2, 390, 10], "refs": {"metal": [145.9, 165.1, 180.9]}}, "5": {"leaf": [666.0, 702.8, 386, 152], "shadow": [664.0, 851.2, 390, 10], "refs": {"metal": [134.3, 148.5, 162.0]}}, "6": {"leaf": [666.0, 702.8, 386, 152], "shadow": [664.0, 851.2, 390, 10], "refs": {"metal": [149.9, 169.3, 186.3]}}, "7": {"leaf": [666.0, 702.8, 386, 152], "shadow": [664.0, 851.2, 390, 10], "refs": {"metal": [181.1, 185.2, 192.1]}}, "8": {"leaf": [666.0, 702.8, 386, 152], "shadow": [664.0, 851.2, 390, 10], "refs": {"metal": [172.1, 176.1, 183.4]}}, "9": {"leaf": [666.0, 702.8, 386, 152], "shadow": [664.0, 851.2, 390, 10], "refs": {"metal": [180.2, 184.5, 192.0]}}}, "closed": [[666.0, 702.8000000000001], [1052.4, 703.6], [1052.4, 854.8000000000001], [666.0, 854.0]], "open": [[1052.8, 703.6], [1439.2, 704.4000000000001], [1439.2, 855.6], [1052.8, 854.8000000000001]]}, "V2": {"opts": {"1": {"refs": {"wall": [205.8, 211.8, 209.1], "metal": [56.3, 62.2, 65.5]}, "occ": [1316.4, 651.2, 169, 216]}, "2": {"refs": {"wall": [205.9, 211.8, 209.1], "metal": [53.1, 58.5, 60.7]}, "occ": [1316.4, 651.2, 169, 216]}, "3": {"refs": {"wall": [205.9, 211.8, 209.1], "metal": [55.7, 61.7, 65.4]}, "occ": [1316.4, 651.2, 169, 216]}, "4": {"refs": {"wall": [205.9, 211.8, 209.1], "metal": [54.5, 60.4, 63.8]}, "occ": [1316.4, 651.2, 169, 216]}, "5": {"refs": {"wall": [205.8, 211.8, 209.1], "metal": [56.0, 61.6, 65.2], "wood": [107.7, 72.0, 47.8]}, "occ": [1316.4, 651.2, 169, 216]}, "6": {"refs": {"wall": [205.8, 211.8, 209.1], "metal": [62.3, 68.2, 69.2]}, "occ": [1316.4, 651.2, 169, 216]}, "7": {"refs": {"wall": [197.9, 203.8, 201.3], "metal": [56.1, 62.1, 65.7]}, "occ": [1316.4, 651.2, 169, 216]}, "8": {"refs": {"wall": [205.9, 211.8, 209.1], "metal": [51.8, 57.0, 58.8], "wood": [108.0, 71.7, 47.6]}, "occ": [1316.4, 651.2, 169, 216]}}, "gates": {"1": {"leaf": [1480.8, 680.0, 119, 166], "shadow": [1478.8, 840.0, 121, 12], "refs": {"metal": [55.6, 61.5, 65.4]}}, "2": {"leaf": [1480.8, 680.0, 119, 166], "shadow": [1478.8, 840.0, 121, 12], "refs": {"metal": [55.6, 61.5, 65.4]}}, "3": {"leaf": [1480.8, 680.0, 119, 166], "shadow": [1478.8, 840.0, 121, 12], "refs": {"metal": [53.8, 59.4, 63.1], "wood": [107.9, 71.1, 46.8]}}, "4": {"leaf": [1480.8, 680.0, 119, 166], "shadow": [1478.8, 840.0, 121, 12], "refs": {"metal": [149.8, 169.9, 185.4]}}, "5": {"leaf": [1480.8, 680.0, 119, 166], "shadow": [1478.8, 840.0, 121, 12], "refs": {"metal": [135.8, 150.9, 164.4]}}, "6": {"leaf": [1480.8, 680.0, 119, 166], "shadow": [1478.8, 840.0, 121, 12], "refs": {"metal": [153.8, 174.2, 191.4]}}, "7": {"leaf": [1480.8, 680.0, 119, 166], "shadow": [1478.8, 840.0, 121, 12], "refs": {"metal": [188.3, 192.5, 199.7]}}, "8": {"leaf": [1480.8, 680.0, 119, 166], "shadow": [1478.8, 840.0, 121, 12], "refs": {"metal": [178.9, 183.2, 190.9]}}, "9": {"leaf": [1480.8, 680.0, 119, 166], "shadow": [1478.8, 840.0, 121, 12], "refs": {"metal": [187.4, 191.9, 199.9]}}}, "closed": [[1480.8000000000002, 680.0], [1794.0, 685.6], [1794.0, 838.4000000000001], [1480.8000000000002, 845.6]], "open": [[1794.0, 685.6], [2088.0, 690.4000000000001], [2088.0, 831.2], [1794.0, 838.4000000000001]]}}};
+const FENCE=[['ระแนงอลูแนวนอน','25×75 มม.',2300],['ซี่เหล็กตั้งเรียบ','25×50 @100',1500],['เหล็กฉลุเลเซอร์','ลายใบไม้',3200],['บานเกล็ดเหล็ก','เอียง 45°',2700],['ระแนงลายไม้ WPC','แนวนอน',2000],['เหล็กเจาะรู','โปร่ง 35%',2600],['บล็อกช่องลม','คอนกรีต',1700],['ซี่ตั้ง + แถบลายไม้','2 แถบ',1900]];
+const GATE=[['อลู · ระแนงนอน','พ่นสีฝุ่น',4200,'alu'],['อลู · ซี่ตั้ง','พ่นสีฝุ่น',3800,'alu'],['อลู · ลายไม้','ระแนง 20×100',4600,'wood'],['สแตนเลสเงา · ซี่นอน','มิเรอร์ #8',7500,'ss'],['สแตนเลสเงา · ซี่ตั้ง','มิเรอร์ #8',7000,'ss'],['สแตนเลสเงา · แผ่นเซาะร่อง','มิเรอร์ #8',8200,'ss'],['แฮร์ไลน์ · ซี่นอน','สแตนเลส 304',6500,'ss'],['แฮร์ไลน์ · ซี่ตั้ง','สแตนเลส 304',6000,'ss'],['แฮร์ไลน์ · แผ่นเซาะร่อง','สแตนเลส 304',7200,'ss']];
+const WALL=[['Jotun 9918 Classic White','#eeece4'],['Jotun 7236 Jazz White','#f0ede3'],['Jotun 1453 Cotton Ball','#e9e5da'],['Jotun 1024 Timeless','#e2dbcb'],['Jotun 0394 Soft Grey','#c9c7c1'],['Jotun 1032 Iron Grey','#8e8d89']];
+const METAL=[['RAL 7016 Anthracite Grey','#383e42'],['RAL 9005 Jet Black','#161616'],['RAL 7039 Quartz Grey','#6c6960'],['RAL 9016 Traffic White','#f1f0ea']];
+const WOOD=[['วอลนัท','#6b4429'],['สัก','#9a6a3f'],['โอ๊คอ่อน','#b48a5a']];
+const SS=[['สีธรรมชาติ',null],['PVD ทอง','#d4af37'],['PVD แชมเปญ','#c9b28b'],['PVD ดำไทเทเนียม','#3a3a3e'],['PVD บรอนซ์','#8c6b4a']];
+const A_F=38.3985+5.52+3.74, A_G=8.1, K=1.15*1.07, BASE_G=196587, BASE_F=228085;
+const S={v:'V1',o:8,g:1,wall:0,metal:0,wood:0,ss:0,t:0};
+const $=i=>document.getElementById(i), cache={}, rc={};
+const img=src=>cache[src]||(cache[src]=new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src='a/'+src}));
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const lum=c=>.299*c[0]+.587*c[1]+.114*c[2];
+const fmt=n=>Math.round(n).toLocaleString('th-TH')+' บาท';
+function recolor(im,mk,map){const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h);const m2=document.createElement('canvas');m2.width=w;m2.height=h;const y=m2.getContext('2d');y.drawImage(mk,0,0);const md=y.getImageData(0,0,w,h).data,p=d.data;
+for(let i=0;i<p.length;i+=4){const k=Math.round(md[i]/60);const r=map[k];if(!r)continue;const L=(.299*p[i]+.587*p[i+1]+.114*p[i+2])/r.l;p[i]=Math.min(255,r.t[0]*L);p[i+1]=Math.min(255,r.t[1]*L);p[i+2]=Math.min(255,r.t[2]*L)}x.putImageData(d,0,0);return c}
+function mapFor(refs,parts){const m={};for(const [k,name,col] of parts){const r=refs[name];if(r&&col)m[k]={l:Math.max(8,lum(r)),t:hex(col)}}return m}
+function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const [x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];for(let r=0;r<8;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+const h=b.map((v,i)=>v/A[i][i]);return [h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1]}
+function place(cv,box){cv.style.left=box[0]+'px';cv.style.top=box[1]+'px'}
+async function drawBase(){const V=META.views[S.v],o=V.opts[S.o],key=[S.v,S.o,S.wall,S.metal,S.wood].join();
+const map=mapFor(o.refs,[[1,'wall',WALL[S.wall][1]],[2,'metal',METAL[S.metal][1]],[3,'wood',WOOD[S.wood][1]]]);
+if(!rc[key]){const [p,m,oc,om]=await Promise.all([img(`${S.v}_o${S.o}_plate.jpg`),img(`${S.v}_o${S.o}_pmask.png`),img(`${S.v}_o${S.o}_occ.png`),img(`${S.v}_o${S.o}_omask.png`)]);rc[key]=[recolor(p,m,map),recolor(oc,om,map)]}
+const [b,oc]=rc[key];$('cBase').getContext('2d').drawImage(b,0,0);const co=$('cOcc');co.width=oc.width;co.height=oc.height;co.getContext('2d').drawImage(oc,0,0);place(co,o.occ)}
+async function drawLeaf(){const V=META.views[S.v],g=V.gates[S.g],type=GATE[S.g-1][3],key=[S.v,S.g,S.metal,S.wood,S.ss].join();
+if(!rc[key]){const [lf,lm,sh]=await Promise.all([img(`${S.v}_G${S.g}_leaf.png`),img(`${S.v}_G${S.g}_lmask.png`),img(`${S.v}_G${S.g}_shadow.png`)]);
+let parts=[];if(type==='alu')parts=[[2,'metal',METAL[S.metal][1]]];if(type==='wood')parts=[[2,'metal',METAL[S.metal][1]],[3,'wood',WOOD[S.wood][1]]];if(type==='ss')parts=[[2,'metal',SS[S.ss][1]]];
+rc[key]=[recolor(lf,lm,mapFor(g.refs,parts)),sh]}
+const [lf,sh]=rc[key];const cl=$('cLeaf');cl.width=lf.width;cl.height=lf.height;cl.getContext('2d').drawImage(lf,0,0);place(cl,g.leaf);
+const cs=$('cShadow');cs.width=sh.width;cs.height=sh.height;cs.getContext('2d').drawImage(sh,0,0);place(cs,g.shadow);move()}
+function move(){const V=META.views[S.v],g=V.gates[S.g],t=S.t,ox=g.leaf[0],oy=g.leaf[1];
+const cur=V.closed.map((p,i)=>[p[0]+(V.open[i][0]-p[0])*t,p[1]+(V.open[i][1]-p[1])*t]);
+const m=homog(V.closed.map(p=>[p[0]-ox,p[1]-oy]),cur.map(p=>[p[0]-ox,p[1]-oy]));const cl=$('cLeaf');cl.style.transformOrigin='0 0';cl.style.transform='matrix3d('+m.join(',')+')';
+const dx=(cur[0][0]+cur[3][0]-V.closed[0][0]-V.closed[3][0])/2,dy=(cur[3][1]-V.closed[3][1]);$('cShadow').style.transform=`translate(${dx}px,${dy}px)`;
+$('toggle').textContent=t>.5?'ปิดประตู':'เปิดประตู';$('t').value=Math.round(t*100)}
+function price(){const pf=FENCE[S.o-1][2],pg=GATE[S.g-1][2]+(GATE[S.g-1][3]==='ss'&&S.ss>0?1800:0);const c=345122.12+(pf-1900)*A_F+(pg-4200)*A_G;const q=Math.round(c*1.15/100)*100,gq=Math.round((159762.43+(pg-4200)*A_G)*1.15/100)*100,v=Math.round(q*.07);$('total').textContent=fmt(q);$('pGate').textContent=fmt(gq);$('pFence').textContent=fmt(q-gq);$('pVat').textContent=fmt(v);$('pTot').textContent=fmt(q+v)}
+function opts(el,list,cur,fn){el.innerHTML=list.map((r,i)=>`<button aria-pressed="${i+1===cur}" data-i="${i+1}">${r[0]}<span>${r[1]} · ${r[2].toLocaleString('th-TH')} บ./ตร.ม.</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(+b.dataset.i)}}
+function sw(el,nm,list,cur,fn){el.innerHTML=list.map((r,i)=>`<button aria-pressed="${i===cur}" data-i="${i}" title="${r[0]}" aria-label="${r[0]}" style="background:${r[1]||'linear-gradient(135deg,#f4f6f8,#9aa3ab 45%,#e9edf0 55%,#7d858c)'}"></button>`).join('');$(nm).textContent=list[cur][0];el.onclick=e=>{const b=e.target.closest('button');if(b)fn(+b.dataset.i)}}
+function ui(){opts($('fOpts'),FENCE,S.o,i=>{S.o=i;go()});opts($('gOpts'),GATE,S.g,i=>{S.g=i;go()});
+sw($('swWall'),'nWall',WALL,S.wall,i=>{S.wall=i;go()});sw($('swMetal'),'nMetal',METAL,S.metal,i=>{S.metal=i;go()});sw($('swWood'),'nWood',WOOD,S.wood,i=>{S.wood=i;go()});sw($('swSS'),'nSS',SS,S.ss,i=>{S.ss=i;go()});
+const type=GATE[S.g-1][3];$('fsWood').hidden=!(S.o===5||S.o===8||type==='wood');$('fsSS').hidden=type!=='ss';
+document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.v))}
+let busy=0;async function go(){ui();price();$('load').hidden=false;const n=++busy;try{await drawBase();await drawLeaf()}catch(e){$('load').textContent='โหลดภาพไม่สำเร็จ'}if(n===busy)$('load').hidden=true}
+function fit(){const w=$('wrap').clientWidth;$('stage').style.transform=`scale(${w/1600})`}
+new ResizeObserver(fit).observe($('wrap'));
+$('views').onclick=e=>{const b=e.target.closest('button');if(b){S.v=b.dataset.v;go()}};
+$('t').oninput=e=>{S.t=e.target.value/100;anim=0;move()};
+let anim=0;$('toggle').onclick=()=>{const to=S.t>.5?0:1,from=S.t,t0=performance.now(),dur=6000*Math.abs(to-from)||1;const id=++anim;const step=n=>{if(id!==anim)return;const k=Math.min(1,(n-t0)/dur);S.t=from+(to-from)*(k<.5?2*k*k:1-((-2*k+2)**2)/2);move();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+fit();go();
+}
+</script>
+</body></html>
