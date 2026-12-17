@@ -27,7 +27,7 @@ header .wrap{display:flex;align-items:center;gap:12px;height:56px}
 header img{width:34px;height:34px;border-radius:8px}
 header b{font-weight:700}header span{color:var(--mute);font-size:13px}
 nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}nav a:hover{background:var(--plane)}
-@media(max-width:820px){nav{display:none}}
+@media(max-width:820px){header .wrap{flex-wrap:wrap;height:auto;padding-top:8px}nav{order:3;margin-left:0;width:100%;padding:2px 0 6px;flex-wrap:wrap;overflow:visible}nav a{font-size:13px;padding:6px 10px;border:1px solid var(--line)}}header{position:static}html{scroll-padding-top:12px}
 </style>
 <header><div class="wrap"><img src="img/logo.png" alt="fj build"><div><b>fj build</b><br><span>แจงงบก่อนสร้าง</span></div>
 <nav><a href="#pick">แบบที่เสนอ</a><a href="#all">8 แบบ</a><a href="#gate">ประตู</a><a href="#scope">ขอบเขตงาน</a><a href="#ref">ภาพประกอบ</a><a href="#ct">ติดต่อ</a></nav></div></header>
@@ -47,7 +47,7 @@ nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}n
 <div><h1>ข้อเสนอรั้วและประตูเลื่อนรีโมท</h1>
 <p>บ้านคุณภูมิ · ซ.บ้านเหรียง · รีโนเวทรั้วเดิมไม่ทุบ สูงใหม่ 1.95 ม. · ประตูเลื่อนรีโมท 4.50 × 1.80 ม.</p>
 <div class="kpi"><div><small>แบบ A · ระแนงอลูแนวนอน · งบประมาณการ</small><b id="kA">–</b><em id="sA"></em></div><div><small>แบบ B · ซี่ตั้ง + แถบลายไม้ · งบประมาณการ</small><b id="kB">–</b><em id="sB"></em></div></div>
-<a class="cta" href="config.html?v=r3b">ลองเลือกแบบ สี และกดเปิด–ปิดประตู<span>บนภาพบ้านจริง · ราคาเปลี่ยนตามที่เลือก</span></a>
+<a class="cta" href="config.html?v=r3d">ลองเลือกแบบ สี และกดเปิด–ปิดประตู<span>บนภาพบ้านจริง · ราคาเปลี่ยนตามที่เลือก</span></a>
 <p style="font-size:13px">ฉบับ R3 · 17 ธันวาคม 2569 · ราคาประมาณการ ก่อนวัดยืนยันหน้างาน</p></div>
 <figure><img src="img/pairA_v1.jpg" alt="ภาพแนวคิดแบบ A หน้าบ้าน" width="1600" height="1200"><figcaption>ภาพประกอบแนวคิด แบบ A · ดูภาพก่อนปรับปรุงได้ในหัวข้อภาพประกอบ</figcaption></figure>
 </div></section>
@@ -57,7 +57,7 @@ nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}n
 .pick{border:1px solid var(--line)}
 .tag{display:inline-block;background:var(--hi);color:#141414;font-weight:700;padding:2px 10px;font-size:14px}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 100%;scroll-snap-align:start;width:100%;aspect-ratio:4/3;object-fit:cover}
-.gbtn{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}.gbtn button{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:inherit;padding:8px 12px;min-height:40px;cursor:pointer}
+.gbtn{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}.gbtn button{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:inherit;padding:8px 12px;min-height:40px;cursor:pointer}.gbtn button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pk{padding:16px}.pk h3{font-size:24px;margin:8px 0 4px}.pk ul{padding-left:20px;margin:10px 0}.pk li{margin:4px 0}
 .money{background:var(--plane);padding:14px;margin-top:12px}
 .money table{width:100%;border-collapse:collapse;font-size:15px}.money td{padding:4px 0}.money td+td{text-align:right;font-variant-numeric:tabular-nums}
@@ -153,7 +153,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 <p>เว็บไซต์ <a href="https://fjbuildth.github.io/">fjbuildth.github.io</a></p>
 <p style="margin-top:16px">จัดทำและตรวจโดย บันลือ วงษ์สุวรรณ · ภาคีวิศวกรโยธา ภย. 64050<br>แจงงบก่อนสร้าง · fj build</p>
 <a class="dlb" href="files/FL-PHOOM_Proposal_R3.pdf">ดาวน์โหลดเล่ม PDF</a></div>
-<div class="qrs"><figure><img src="img/qr_line.png" alt="QR LINE @204wgewn" width="150" height="150">LINE @204wgewn</figure><figure><img src="img/qr_config.png" alt="QR สแกนลองเปลี่ยนวัสดุ" width="150" height="150"><b>สแกนเลย</b> ดูบนภาพบ้านจริง เปลี่ยนวัสดุและสีเอง</figure></div>
+<div class="qrs"><figure><a href="https://line.me/R/ti/p/@204wgewn"><img src="img/qr_line.png" alt="QR LINE @204wgewn" width="150" height="150"></a>LINE @204wgewn</figure><figure><a href="config.html?v=r3d"><img src="img/qr_config.png" alt="QR สแกนลองเปลี่ยนวัสดุ" width="150" height="150"></a><b>สแกนหรือแตะ</b> ดูบนภาพบ้านจริง เปลี่ยนวัสดุและสีเอง</figure></div>
 </div></div></section>
 <footer><div class="wrap">ราคาและภาพในหน้านี้ใช้ประกอบการตัดสินใจเท่านั้น ยังไม่ใช่สัญญา · <a href="https://fjbuildth.github.io/privacy-customer.html">นโยบายความเป็นส่วนตัว</a></div></footer>
 <script>
@@ -168,7 +168,9 @@ $('picks').innerHTML=P.map(p=>{const m=D.pairs[p.k];return `<article class="pick
 <div class="gbtn" data-g="g${p.k}"><button data-i="0">หน้าบ้าน</button><button data-i="1">มุมเฉียง</button><button data-i="2">ตอนค่ำ เปิดไฟโซลาร์</button></div>
 <div class="pk"><span class="tag">แบบ ${p.k}</span><h3>${p.name}</h3><p style="margin:0;color:var(--mute)">${p.gate}</p><ul>${p.why.map(w=>`<li>${w}</li>`).join('')}</ul><p style="font-size:14px;color:var(--mute);margin:0">${p.note}</p>
 <div class="money"><table><tr><td>① ประตูเลื่อนรีโมท + ช่องทางเข้า + ไฟฟ้า</td><td>${rg(m.gate_lo,m.gate_hi)}</td></tr><tr><td>② รีโนเวทรั้ว + รั้วดีไซน์ใหม่ทั้งแนว</td><td>${rg(m.fence_lo,m.fence_hi)}</td></tr><tr class="big"><td>งบประมาณการ ① + ② (ไม่รวม VAT)</td><td>${rg(m.lo,m.hi)}</td></tr><tr><td>รวม VAT 7% ประมาณ</td><td>${rg(r1k(m.lo*1.07),r1k(m.hi*1.07))}</td></tr></table><small>ราคาประมาณการ ขึ้นอยู่กับวัสดุที่เลือก ผลวัดหน้างาน และตกลงกันอีกครั้ง</small></div></div></article>`}).join('');
-document.querySelectorAll('.gbtn').forEach(b=>b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const g=$(b.dataset.g);g.scrollTo({left:g.clientWidth*t.dataset.i,behavior:'smooth'})}));
+document.querySelectorAll('.gbtn').forEach(b=>{const g=$(b.dataset.g);const mark=i=>b.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.i==i));mark(0);
+b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const i=+t.dataset.i;g.style.scrollSnapType='none';g.scrollLeft=g.clientWidth*i;mark(i);requestAnimationFrame(()=>g.style.scrollSnapType='')});
+let tm;g.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>mark(Math.round(g.scrollLeft/g.clientWidth)),120)},{passive:true})});
 const rec={OPT1:'A',OPT8:'B'};
 $('grid8').innerHTML=D.fence.map((o,i)=>`<div class="o${rec[o.code]?' rec':''}"><img loading="lazy" src="img/opt${i+1}.jpg" alt="${o.name}"><div><h3>${i+1} · ${o.name}${rec[o.code]?` <span class="tag">แบบ ${rec[o.code]}</span>`:''}</h3><p>${o.spec} · โปร่งลม ${o.air}</p><p class="t">รั้ว ${rg(o.fence_lo,o.fence_hi)}<br>ประตู ${rg(o.gate_lo,o.gate_hi)}</p><p class="q">${rg(o.lo,o.hi)}</p><p class="t">บาท ไม่รวม VAT</p></div></div>`).join('');
 const mn=Math.min(...D.fence.map(o=>o.lo))-20000,mx=Math.max(...D.fence.map(o=>o.hi))+10000,sp=mx-mn;

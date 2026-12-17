@@ -48,6 +48,7 @@ input[type=range]{flex:1 1 160px;accent-color:#141414;min-height:44px}
 <button class="go" id="toggle">เปิดประตู</button>
 <input type="range" id="t" min="0" max="100" value="0" aria-label="ระยะเปิดประตู">
 </div>
+<p class="hint" id="hint" role="status" aria-live="polite"></p>
 <p class="note">ภาพประกอบแนวคิด (ผนังล่างในภาพสูงเกินแบบ งานจริงคงผนังเดิม) · สีบนจอเป็นค่าประมาณ ให้เทียบพัดสีจริงก่อนตัดสินใจ · ประตูเลื่อนไปทางตะวันออกและเก็บหลังปีกรั้ว</p>
 </section>
 <style>
@@ -57,6 +58,8 @@ aside{display:grid;gap:18px;align-content:start}
 .price small{display:block;color:#bdbdb7;font-size:13px}
 .price dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:12px 0 0;font-size:14px}
 .price dd{margin:0;text-align:right}
+.hint{min-height:1.4em;margin:8px 0 0;font-size:14px;font-weight:700;color:var(--hi,#f2c200)}
+.hint:empty{display:none}
 fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0}
 legend{font-weight:700;padding:0 0 8px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -70,7 +73,7 @@ legend{font-weight:700;padding:0 0 8px}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <aside>
-<div class="price"><small>งบประมาณการ ไม่รวม VAT</small><div class="big" id="total">–</div><dl><dt>ประตูเลื่อนรีโมท + ช่องทางเข้า + ไฟฟ้า</dt><dd id="pGate">–</dd><dt>รีโนเวทรั้ว + รั้วดีไซน์ใหม่</dt><dd id="pFence">–</dd><dt>VAT 7%</dt><dd id="pVat">–</dd><dt><b>รวม VAT 7% ประมาณ</b></dt><dd id="pTot">–</dd></dl><small style="margin-top:10px">ราคาประมาณการเท่านั้น ขึ้นอยู่กับวัสดุที่เลือก ผลวัดหน้างาน และตกลงกันอีกครั้ง</small></div>
+<div class="price"><small>งบประมาณการ ไม่รวม VAT</small><div class="big" id="total">–</div><dl><dt>ประตูเลื่อนรีโมท + ช่องทางเข้า + ไฟฟ้า</dt><dd id="pGate">–</dd><dt>รีโนเวทรั้ว + รั้วดีไซน์ใหม่</dt><dd id="pFence">–</dd><dt>VAT 7%</dt><dd id="pVat">–</dd><dt><b>รวม VAT 7% ประมาณ</b></dt><dd id="pTot">–</dd></dl><small style="margin-top:10px">ราคาประมาณการเท่านั้น ขึ้นอยู่กับวัสดุที่เลือก ผลวัดหน้างาน และตกลงกันอีกครั้ง · สีผนัง สีเหล็ก ลายไม้ ไม่มีผลกับราคา · เคลือบ PVD สแตนเลสบวกราคาประตู</small></div>
 <fieldset><legend>แบบรั้ว</legend><div class="opts" id="fOpts"></div></fieldset>
 <fieldset><legend>แบบประตูเลื่อน</legend><div class="opts" id="gOpts"></div></fieldset>
 <fieldset><legend>สีผนังและเสา (Jotun)</legend><div class="sw" id="swWall"></div><div class="swname" id="nWall"></div></fieldset>
@@ -102,11 +105,11 @@ function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const [x,y]=src[i],
 for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];for(let r=0;r<8;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
 const h=b.map((v,i)=>v/A[i][i]);return [h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1]}
 function place(cv,box){cv.style.left=box[0]+'px';cv.style.top=box[1]+'px'}
-async function drawBase(){const V=META.views[S.v],o=V.opts[S.o],key=[S.v,S.o,S.wall,S.metal,S.wood].join();
+async function drawBase(){const V=META.views[S.v],o=V.opts[S.o],key='B'+[S.v,S.o,S.wall,S.metal,S.wood].join();
 const map=mapFor(o.refs,[[1,'wall',WALL[S.wall][1]],[2,'metal',METAL[S.metal][1]],[3,'wood',WOOD[S.wood][1]]]);
 if(!rc[key]){const [p,m,oc,om]=await Promise.all([img(`${S.v}_o${S.o}_plate.jpg`),img(`${S.v}_o${S.o}_pmask.png`),img(`${S.v}_o${S.o}_occ.png`),img(`${S.v}_o${S.o}_omask.png`)]);rc[key]=[recolor(p,m,map),recolor(oc,om,map)]}
 const [b,oc]=rc[key];$('cBase').getContext('2d').drawImage(b,0,0);const co=$('cOcc');co.width=oc.width;co.height=oc.height;co.getContext('2d').drawImage(oc,0,0);place(co,o.occ)}
-async function drawLeaf(){const V=META.views[S.v],g=V.gates[S.g],type=GATE[S.g-1][3],key=[S.v,S.g,S.metal,S.wood,S.ss].join();
+async function drawLeaf(){const V=META.views[S.v],g=V.gates[S.g],type=GATE[S.g-1][3],key='L'+[S.v,S.g,S.metal,S.wood,S.ss].join();
 if(!rc[key]){const [lf,lm,sh]=await Promise.all([img(`${S.v}_G${S.g}_leaf.png`),img(`${S.v}_G${S.g}_lmask.png`),img(`${S.v}_G${S.g}_shadow.png`)]);
 let parts=[];if(type==='alu')parts=[[2,'metal',METAL[S.metal][1]]];if(type==='wood')parts=[[2,'metal',METAL[S.metal][1]],[3,'wood',WOOD[S.wood][1]]];if(type==='ss')parts=[[2,'metal',SS[S.ss][1]]];
 rc[key]=[recolor(lf,lm,mapFor(g.refs,parts)),sh]}
@@ -116,20 +119,22 @@ function move(){const V=META.views[S.v],g=V.gates[S.g],t=S.t,ox=g.leaf[0],oy=g.l
 const cur=V.closed.map((p,i)=>[p[0]+(V.open[i][0]-p[0])*t,p[1]+(V.open[i][1]-p[1])*t]);
 const m=homog(V.closed.map(p=>[p[0]-ox,p[1]-oy]),cur.map(p=>[p[0]-ox,p[1]-oy]));const cl=$('cLeaf');cl.style.transformOrigin='0 0';cl.style.transform='matrix3d('+m.join(',')+')';
 const dx=(cur[0][0]+cur[3][0]-V.closed[0][0]-V.closed[3][0])/2,dy=(cur[3][1]-V.closed[3][1]);$('cShadow').style.transform=`translate(${dx}px,${dy}px)`;
-$('toggle').textContent=t>.5?'ปิดประตู':'เปิดประตู';$('t').value=Math.round(t*100)}
+$('toggle').textContent=(dest!==null?dest===1:t>.5)?'ปิดประตู':'เปิดประตู';$('t').value=Math.round(t*100)}
 function price(){const pf=FENCE[S.o-1][2],pg=GATE[S.g-1][2]+(GATE[S.g-1][3]==='ss'&&S.ss>0?1800:0);const R=(x,s)=>Math.round(x/s)*s;const gq=R((158211.26+(pf-1900)*4.704+(pg-4200)*8.1)*1.12,100),fq=R((164522.04+(pf-1900)*36.4622)*1.12,100),q=gq+fq;const rg=(a,b)=>fmt(a).replace(' บาท','')+'–'+fmt(b);$('total').textContent=rg(R(q*.95,10000),R(q*1.10,10000));$('pGate').textContent=rg(R(gq*.95,5000),R(gq*1.10,5000));$('pFence').textContent=rg(R(fq*.95,5000),R(fq*1.10,5000));$('pVat').textContent='ยังไม่รวม';$('pTot').textContent=rg(R(q*.95*1.07,1000),R(q*1.10*1.07,1000))}
 function opts(el,list,cur,fn){el.innerHTML=list.map((r,i)=>`<button aria-pressed="${i+1===cur}" data-i="${i+1}">${r[0]}<span>${r[1]} · ${r[2].toLocaleString('th-TH')} บ./ตร.ม.</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(+b.dataset.i)}}
 function sw(el,nm,list,cur,fn){el.innerHTML=list.map((r,i)=>`<button aria-pressed="${i===cur}" data-i="${i}" title="${r[0]}" aria-label="${r[0]}" style="background:${r[1]||'linear-gradient(135deg,#f4f6f8,#9aa3ab 45%,#e9edf0 55%,#7d858c)'}"></button>`).join('');$(nm).textContent=list[cur][0];el.onclick=e=>{const b=e.target.closest('button');if(b)fn(+b.dataset.i)}}
-function ui(){opts($('fOpts'),FENCE,S.o,i=>{S.o=i;go()});opts($('gOpts'),GATE,S.g,i=>{S.g=i;go()});
-sw($('swWall'),'nWall',WALL,S.wall,i=>{S.wall=i;go()});sw($('swMetal'),'nMetal',METAL,S.metal,i=>{S.metal=i;go()});sw($('swWood'),'nWood',WOOD,S.wood,i=>{S.wood=i;go()});sw($('swSS'),'nSS',SS,S.ss,i=>{S.ss=i;go()});
+function ui(){opts($('fOpts'),FENCE,S.o,i=>{S.o=i;go()});opts($('gOpts'),GATE,S.g,i=>{S.g=i;if(!needV1())go()});
+sw($('swWall'),'nWall',WALL,S.wall,i=>{S.wall=i;go()});sw($('swMetal'),'nMetal',METAL,S.metal,i=>{S.metal=i;go()});sw($('swWood'),'nWood',WOOD,S.wood,i=>{S.wood=i;go()});sw($('swSS'),'nSS',SS,S.ss,i=>{S.ss=i;if(!needV1())go()});
 const type=GATE[S.g-1][3];$('fsWood').hidden=!(S.o===5||S.o===8||type==='wood');$('fsSS').hidden=type!=='ss';
 document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.v))}
 let busy=0;async function go(){ui();price();$('load').hidden=false;const n=++busy;try{await drawBase();await drawLeaf()}catch(e){$('load').textContent='โหลดภาพไม่สำเร็จ'}if(n===busy)$('load').hidden=true}
 function fit(){const w=$('wrap').clientWidth;$('stage').style.transform=`scale(${w/1600})`}
 new ResizeObserver(fit).observe($('wrap'));
-$('views').onclick=e=>{const b=e.target.closest('button');if(b){S.v=b.dataset.v;go()}};
-$('t').oninput=e=>{S.t=e.target.value/100;anim=0;move()};
-let anim=0;$('toggle').onclick=()=>{const to=S.t>.5?0:1,from=S.t,t0=performance.now(),dur=6000*Math.abs(to-from)||1;const id=++anim;const step=n=>{if(id!==anim)return;const k=Math.min(1,(n-t0)/dur);S.t=from+(to-from)*(k<.5?2*k*k:1-((-2*k+2)**2)/2);move();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+function hint(t){$('hint').textContent=t||''}
+function needV1(){if(S.v!=='V1'){S.v='V1';hint('มุมเฉียงมองไม่เห็นประตู สลับเป็นมุมหน้าบ้านให้แล้ว');go();return true}return false}
+$('views').onclick=e=>{const b=e.target.closest('button');if(b){S.v=b.dataset.v;hint(S.v==='V2'?'มุมเฉียงดูรั้วและสีผนังได้ชัด · ประตูอยู่นอกกรอบภาพ กดเปิด–ปิดหรือเลือกประตูแล้วจะสลับไปมุมหน้าบ้านให้':'');go()}};
+$('t').oninput=e=>{needV1();S.t=e.target.value/100;anim=0;dest=null;move()};
+let anim=0,dest=null;$('toggle').onclick=()=>{needV1();const to=(dest!==null?dest:(S.t>.5?1:0))?0:1,from=S.t,t0=performance.now(),dur=2400*Math.abs(to-from)||1;dest=to;const id=++anim;const step=n=>{if(id!==anim)return;const k=Math.min(1,(n-t0)/dur);S.t=from+(to-from)*(k<.5?2*k*k:1-((-2*k+2)**2)/2);move();if(k<1)requestAnimationFrame(step);else{dest=null;move();hint(to?'ประตูเลื่อนเก็บหลังรั้วด้านตะวันออกแล้ว':'')}};requestAnimationFrame(step);move()};
 fit();go();
 }
 </script>
